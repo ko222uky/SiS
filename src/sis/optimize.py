@@ -144,7 +144,7 @@ def compact(
         i = rng.choice(movable)     # pick a random index from the movable squares
         orig_sq = sq[i].copy()      # the square PRIOR to any changes. Save the state to allow reverting.
         c = sq[:, :2].mean(axis=0)  # the centroid (mean of all centers) of our squares
-        direction = c - sq[i, :2]
+        direction = c - sq[i, :2]   # B - A gives direction from A to B (so toward centroid)
         sq[i, :2] += step * (direction)      # move current square toward the center
 
         if rotation == 'random':

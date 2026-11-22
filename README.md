@@ -1,4 +1,4 @@
-# Overview
+# Squares in Squares (SiS) 
 
 Exploration in computational geometry and optimization, based on:
 
