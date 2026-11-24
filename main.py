@@ -101,8 +101,8 @@ def main():
 
 
     #init, fixed = block_start(n=n)
-    init = grid(n=n)
-    # init = grid(n)
+    #init = grid(n=n)
+    init = init_random(n, seed=42)
     fixed=None
     
     results = anneal(
@@ -177,6 +177,7 @@ def main():
     # same as lfbgs, but reruns lfbgs on previous runs' output,
     # and scales lambda by a multiple. Goal is that increasing lambda will let
     # future runs correct near-valid solutions by highly penalizing overlaps.
+    print('#' * 50)
     print("DEMO OF SEQ LFBGS TO REFINE NEAR-VALID RESULTS:")
     sq, sq_opt, L_opt, losses = seq_lbfgs(sq=init, n=n, lam_start=100.0, lam_mult=10.0, lam_stages=5)
     fig = sv.plot_descent(sq, sq_opt, losses)
