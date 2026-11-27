@@ -181,6 +181,7 @@ def anneal(
         perturbance=1.3,
         fixed=None,
         seed=None,
+        verbose=False,
         **compact_options):
     """
     Simulated Annealing algorithm for packing squares in squares.
@@ -213,8 +214,9 @@ def anneal(
     candidate_scores = []
 
     for j in range(rounds):
-        
-        print(f"Annealing round {j}, T={T}")
+
+        if verbose:
+            print(f"Annealing round {j}, T={T}")
         cand = compact(perturb(cur, factor=perturbance, fixed=fixed), fixed=fixed, **compact_options)
 
         # compare score difference. If candidate is lower, then

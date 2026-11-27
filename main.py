@@ -145,7 +145,9 @@ def main():
     print(f"Solution from L-BFGS: packing for n={n}: valid={is_valid(n, sq_opt)}, "
           f"side={container_side(sq_opt):.6f}, score={puzzle_score(n, sq_opt):.6f}")
 
-
+    ############################################################
+    #   HYBRID
+    ############################################################
     print('#' * 50)
     print("APPLYING SIMULATED ANNEALING TO L-BFGS RESULTS")
     compact_options={
