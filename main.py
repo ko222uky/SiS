@@ -47,7 +47,7 @@ from sis.optimize import (
 def main():
     # packing is an (n, 3) array of [x, y, angle_degrees] per square.
     # note: the grid score IS the fallback score
-    n = 5
+    n = 10
     baseline = grid(n)
     print(f"grid packing for n={n}:\n{baseline}")
     print(f"container side: {container_side(baseline)}, score: {puzzle_score(n, baseline):.6f}")
@@ -88,21 +88,21 @@ def main():
     print('#' * 50)
     print("\n\nDemonstration of the simulated annealing algorithm")
 
-    n=20
-    T = 1.0
+    n=50
+    T = 5.0
     cooling = 0.95
     perturbance = 1.5
-    rounds=20
+    rounds=200
     compact_options={
-        'rotation':'45',
+        'rotation':'random',
         'steps':1000,
         'step':0.1
     }
 
 
     #init, fixed = block_start(n=n)
-    #init = grid(n=n)
-    init = init_random(n, seed=42)
+    init = grid(n=n)
+    # init = init_random(n, seed=42)
     fixed=None
     
     results = anneal(
@@ -134,7 +134,7 @@ def main():
     ############################################################
     print('#' * 50)
     print("\nExample using L-BFGS:")
-    lam = 10.0
+    lam = 100.0
     # call lbfgs function for square packing.
     sq, sq_opt, L_opt, losses = lbfgs(sq=init, n=n, lam=lam)
 
